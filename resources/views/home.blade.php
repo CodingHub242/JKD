@@ -45,6 +45,10 @@
             transform: none !important;
         }
     }
+
+    .project-card{
+        background-color:#000;
+    }
 </style>
     {{-- Hero / slider --}}
     <section class="hero" x-data="{ active: 0, count: {{ $sliders->isNotEmpty() ? $sliders->count() : 3 }} }" x-init="setInterval(() => active = (active + 1) % count, 5500)">
