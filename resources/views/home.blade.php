@@ -135,7 +135,7 @@
 
         <div
             class="parallax-background"
-            style="background-image: url('{{ asset('slide4.jpg') }}');"
+            style="background-image: url('{{ asset('slide4.jpeg') }}');"
             aria-hidden="true">
         </div>
 
