@@ -225,7 +225,7 @@
                         <div class="overflow-hidden">
                             <img src="{{ $project->cover_image ? storage_url($project->cover_image) : asset('slide1.jpg') }}" alt="{{ $project->title }}" class="project-card__img">
                         </div>
-                        <div class="p-6">
+                        <div class="p-6" style="background: black;border-color: black;outline: none;border: none;box-shadow: none;">
                             <div class="flex items-center justify-between gap-3">
                                 <span class="text-xs font-semibold uppercase tracking-wider text-brand-400">{{ $project->category }}</span>
                                 <span class="rounded-full bg-white/5 px-3 py-1 text-xs text-ink-300">{{ ucfirst($project->status) }}</span>
