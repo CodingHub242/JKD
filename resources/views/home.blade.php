@@ -202,33 +202,42 @@
     </section>
 
     {{-- Portfolio preview --}}
-    <section class="section container-x">
-        <div class="flex flex-wrap items-end justify-between gap-4">
-            <div class="max-w-2xl">
-                <p class="eyebrow reveal">Selected Work</p>
-                <h2 class="mt-4 text-3xl font-bold sm:text-4xl">Projects we're proud of.</h2>
-            </div>
-            <a href="{{ url('/projects') }}" class="btn-outline btn reveal">View All Projects</a>
+   <section class="parallax-section" data-scroll-parallax>
+
+        <div
+            class="parallax-background"
+            style="background-image: url('{{ asset('slide3.jpg') }}');"
+            aria-hidden="true">
         </div>
 
-        <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            @forelse($projects as $project)
-                <a href="{{ url('/projects/'.$project->slug) }}" class="project-card group reveal">
-                    <div class="overflow-hidden">
-                        <img src="{{ $project->cover_image ? storage_url($project->cover_image) : asset('slide1.jpg') }}" alt="{{ $project->title }}" class="project-card__img">
-                    </div>
-                    <div class="p-6">
-                        <div class="flex items-center justify-between gap-3">
-                            <span class="text-xs font-semibold uppercase tracking-wider text-brand-400">{{ $project->category }}</span>
-                            <span class="rounded-full bg-white/5 px-3 py-1 text-xs text-ink-300">{{ ucfirst($project->status) }}</span>
+        <div class="section container-x parallax-content">
+            <div class="flex flex-wrap items-end justify-between gap-4">
+                <div class="max-w-2xl">
+                    <p class="eyebrow reveal">Selected Work</p>
+                    <h2 class="mt-4 text-3xl font-bold sm:text-4xl">Projects we're proud of.</h2>
+                </div>
+                <a href="{{ url('/projects') }}" class="btn-outline btn reveal">View All Projects</a>
+            </div>
+
+            <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                @forelse($projects as $project)
+                    <a href="{{ url('/projects/'.$project->slug) }}" class="project-card group reveal">
+                        <div class="overflow-hidden">
+                            <img src="{{ $project->cover_image ? storage_url($project->cover_image) : asset('slide1.jpg') }}" alt="{{ $project->title }}" class="project-card__img">
                         </div>
-                        <h3 class="mt-3 text-xl font-semibold text-white">{{ $project->title }}</h3>
-                        <p class="mt-1 text-sm text-ink-300">{{ $project->location }}</p>
-                    </div>
-                </a>
-            @empty
-                <p class="text-ink-300">Our portfolio is being updated. Check back soon.</p>
-            @endforelse
+                        <div class="p-6">
+                            <div class="flex items-center justify-between gap-3">
+                                <span class="text-xs font-semibold uppercase tracking-wider text-brand-400">{{ $project->category }}</span>
+                                <span class="rounded-full bg-white/5 px-3 py-1 text-xs text-ink-300">{{ ucfirst($project->status) }}</span>
+                            </div>
+                            <h3 class="mt-3 text-xl font-semibold text-white">{{ $project->title }}</h3>
+                            <p class="mt-1 text-sm text-ink-300">{{ $project->location }}</p>
+                        </div>
+                    </a>
+                @empty
+                    <p class="text-ink-300">Our portfolio is being updated. Check back soon.</p>
+                @endforelse
+            </div>
         </div>
     </section>
 
