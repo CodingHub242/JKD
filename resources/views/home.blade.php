@@ -135,7 +135,7 @@
 
         <div
             class="parallax-background"
-            style="background-image: url('{{ asset('slide2.jpg') }}');"
+            style="background-image: url('{{ asset('slide4.jpg') }}');"
             aria-hidden="true">
         </div>
 
@@ -206,7 +206,7 @@
 
         <div
             class="parallax-background"
-            style="background-image: url('{{ asset('slide3.jpg') }}');"
+            style="background-image: url('{{ asset('slide1.jpg') }}');"
             aria-hidden="true">
         </div>
 
