@@ -1,12 +1,53 @@
 @extends('layouts.app')
 
 @section('content')
+<style>
+    .parallax-section {
+        position: relative;
+        overflow: hidden;
+        isolation: isolate;
+        background: #0b0d0e;
+    }
+
+    .parallax-background {
+        position: absolute;
+        inset: -15% 0;
+        z-index: -2;
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        transform: translate3d(0, 0, 0);
+        pointer-events: none;
+    }
+
+    .parallax-section::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: linear-gradient(
+            180deg,
+            rgba(11, 13, 14, 0.96) 0%,
+            rgba(11, 13, 14, 0.82) 40%,
+            rgba(11, 13, 14, 0.88) 75%,
+            rgba(11, 13, 14, 0.98) 100%
+        );
+        pointer-events: none;
+    }
+
+    .parallax-content {
+        position: relative;
+        z-index: 1;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .parallax-background {
+            transform: none !important;
+        }
+    }
+</style>
     {{-- Hero / slider --}}
-    <section
-        class="hero"
-        x-data="{ active: 0, count: {{ $sliders->isNotEmpty() ? $sliders->count() : 3 }} }"
-        x-init="setInterval(() => active = (active + 1) % count, 5500)"
-    >
+    <section class="hero" x-data="{ active: 0, count: {{ $sliders->isNotEmpty() ? $sliders->count() : 3 }} }" x-init="setInterval(() => active = (active + 1) % count, 5500)">
         @if($sliders->isNotEmpty())
             @foreach($sliders as $i => $slide)
                 @php
@@ -90,49 +131,58 @@
     </section>
 
     {{-- Services teaser --}}
-    <section class="section container-x">
-        <div class="max-w-2xl">
-            <p class="eyebrow reveal">What We Do</p>
-            <h2 class="mt-4 text-3xl font-bold sm:text-4xl">End-to-end construction, done right.</h2>
-            <p class="mt-4 text-ink-300">From residential homes to commercial complexes, our team handles every stage with craftsmanship and care.</p>
+    <section class="parallax-section" data-scroll-parallax>
+
+        <div
+            class="parallax-background"
+            style="background-image: url('{{ asset('slide2.jpg') }}');"
+            aria-hidden="true">
         </div>
 
-        <div class="mt-12 grid gap-6 md:grid-cols-3">
-            @forelse($services as $service)
-                <div class="service-card reveal">
-                    <div class="grid h-12 w-12 place-items-center rounded-xl bg-brand-500/15 text-brand-400">
-                        {!! $service->icon ?: '<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg>' !!}
-                    </div>
-                    <h3 class="mt-5 text-xl font-semibold">{{ $service->title }}</h3>
-                    <p class="mt-2 text-sm text-ink-300">{{ $service->short_description }}</p>
-                </div>
-            @empty
-                <div class="service-card reveal">
-                    <div class="grid h-12 w-12 place-items-center rounded-xl bg-brand-500/15 text-brand-400">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg>
-                    </div>
-                    <h3 class="mt-5 text-xl font-semibold">Design & Build</h3>
-                    <p class="mt-2 text-sm text-ink-300">Architectural design through to final handover, under one accountable team.</p>
-                </div>
-                <div class="service-card reveal reveal-delay-1">
-                    <div class="grid h-12 w-12 place-items-center rounded-xl bg-brand-500/15 text-brand-400">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M14 21v-7h3V9a2 2 0 00-2-2H9a2 2 0 00-2 2v5h3v7"/></svg>
-                    </div>
-                    <h3 class="mt-5 text-xl font-semibold">Renovations</h3>
-                    <p class="mt-2 text-sm text-ink-300">Breathing new life into existing spaces with modern, durable finishes.</p>
-                </div>
-                <div class="service-card reveal reveal-delay-2">
-                    <div class="grid h-12 w-12 place-items-center rounded-xl bg-brand-500/15 text-brand-400">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3v18M3 12h18"/></svg>
-                    </div>
-                    <h3 class="mt-5 text-xl font-semibold">Project Management</h3>
-                    <p class="mt-2 text-sm text-ink-300">Transparent timelines, budgets and quality control from start to finish.</p>
-                </div>
-            @endforelse
-        </div>
+        <div class="section container-x parallax-content">
+            <div class="max-w-2xl">
+                <p class="eyebrow reveal">What We Do</p>
+                <h2 class="mt-4 text-3xl font-bold sm:text-4xl">End-to-end construction, done right.</h2>
+                <p class="mt-4 text-ink-300">From residential homes to commercial complexes, our team handles every stage with craftsmanship and care.</p>
+            </div>
 
-        <div class="mt-10">
-            <a href="{{ url('/services') }}" class="btn-outline btn">View All Services</a>
+            <div class="mt-12 grid gap-6 md:grid-cols-3">
+                @forelse($services as $service)
+                    <div class="service-card reveal">
+                        <div class="grid h-12 w-12 place-items-center rounded-xl bg-brand-500/15 text-brand-400">
+                            {!! $service->icon ?: '<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg>' !!}
+                        </div>
+                        <h3 class="mt-5 text-xl font-semibold">{{ $service->title }}</h3>
+                        <p class="mt-2 text-sm text-ink-300">{{ $service->short_description }}</p>
+                    </div>
+                @empty
+                    <div class="service-card reveal">
+                        <div class="grid h-12 w-12 place-items-center rounded-xl bg-brand-500/15 text-brand-400">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg>
+                        </div>
+                        <h3 class="mt-5 text-xl font-semibold">Design & Build</h3>
+                        <p class="mt-2 text-sm text-ink-300">Architectural design through to final handover, under one accountable team.</p>
+                    </div>
+                    <div class="service-card reveal reveal-delay-1">
+                        <div class="grid h-12 w-12 place-items-center rounded-xl bg-brand-500/15 text-brand-400">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M14 21v-7h3V9a2 2 0 00-2-2H9a2 2 0 00-2 2v5h3v7"/></svg>
+                        </div>
+                        <h3 class="mt-5 text-xl font-semibold">Renovations</h3>
+                        <p class="mt-2 text-sm text-ink-300">Breathing new life into existing spaces with modern, durable finishes.</p>
+                    </div>
+                    <div class="service-card reveal reveal-delay-2">
+                        <div class="grid h-12 w-12 place-items-center rounded-xl bg-brand-500/15 text-brand-400">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3v18M3 12h18"/></svg>
+                        </div>
+                        <h3 class="mt-5 text-xl font-semibold">Project Management</h3>
+                        <p class="mt-2 text-sm text-ink-300">Transparent timelines, budgets and quality control from start to finish.</p>
+                    </div>
+                @endforelse
+            </div>
+
+            <div class="mt-10">
+                <a href="{{ url('/services') }}" class="btn-outline btn">View All Services</a>
+            </div>
         </div>
     </section>
 
