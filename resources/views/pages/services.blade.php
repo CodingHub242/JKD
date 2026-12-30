@@ -1,6 +1,55 @@
 @extends('layouts.app')
 
 @section('content')
+<style>
+    .parallax-section {
+        position: relative;
+        overflow: hidden;
+        isolation: isolate;
+        background: #0b0d0e;
+    }
+
+    .parallax-background {
+        position: absolute;
+        inset: -15% 0;
+        z-index: -2;
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        transform: translate3d(0, 0, 0);
+        pointer-events: none;
+    }
+
+    .parallax-section::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: linear-gradient(
+            180deg,
+            rgba(11, 13, 14, 0.96) 0%,
+            rgba(11, 13, 14, 0.82) 40%,
+            rgba(11, 13, 14, 0.88) 75%,
+            rgba(11, 13, 14, 0.98) 100%
+        );
+        pointer-events: none;
+    }
+
+    .parallax-content {
+        position: relative;
+        z-index: 1;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .parallax-background {
+            transform: none !important;
+        }
+    }
+
+    .project-card{
+        background-color:#000;
+    }
+</style>
     <section class="page-hero">
         <div class="container-x">
             <p class="eyebrow reveal">Our Services</p>
@@ -9,22 +58,31 @@
         </div>
     </section>
 
-    <section class="section container-x">
-        <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            @forelse($services as $service)
-                <div class="service-card reveal">
-                    <div class="grid h-12 w-12 place-items-center rounded-xl bg-brand-500/15 text-brand-400">
-                        {!! $service->icon ?: '<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg>' !!}
+    <section class="parallax-section" data-scroll-parallax>
+
+        <div
+            class="parallax-background"
+            style="background-image: url('{{ asset('slide5.jpeg') }}');"
+            aria-hidden="true">
+        </div>
+
+        <div class="section container-x parallax-content">
+            <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                @forelse($services as $service)
+                    <div class="service-card reveal">
+                        <div class="grid h-12 w-12 place-items-center rounded-xl bg-brand-500/15 text-brand-400">
+                            {!! $service->icon ?: '<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg>' !!}
+                        </div>
+                        <h3 class="mt-5 text-xl font-semibold">{{ $service->title }}</h3>
+                        <p class="mt-2 text-sm text-ink-300">{{ $service->short_description }}</p>
+                        @if($service->description)
+                            <p class="mt-3 text-sm text-ink-400">{{ $service->description }}</p>
+                        @endif
                     </div>
-                    <h3 class="mt-5 text-xl font-semibold">{{ $service->title }}</h3>
-                    <p class="mt-2 text-sm text-ink-300">{{ $service->short_description }}</p>
-                    @if($service->description)
-                        <p class="mt-3 text-sm text-ink-400">{{ $service->description }}</p>
-                    @endif
-                </div>
-            @empty
-                <p class="text-ink-300">Our services are being updated. Please check back soon.</p>
-            @endforelse
+                @empty
+                    <p class="text-ink-300">Our services are being updated. Please check back soon.</p>
+                @endforelse
+            </div>
         </div>
     </section>
 
