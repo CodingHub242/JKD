@@ -96,4 +96,68 @@
             </div>
         </div>
     </section>
+<script>
+    (() => {
+        const sections = document.querySelectorAll(
+            '[data-scroll-parallax]'
+        );
+
+        const reducedMotion = window.matchMedia(
+            '(prefers-reduced-motion: reduce)'
+        );
+
+        let ticking = false;
+
+        function updateParallax() {
+            if (!reducedMotion.matches) {
+                sections.forEach(section => {
+                    const rect = section.getBoundingClientRect();
+
+                    if (
+                        rect.bottom < 0 ||
+                        rect.top > window.innerHeight
+                    ) {
+                        return;
+                    }
+
+                    const background = section.querySelector(
+                        '.parallax-background'
+                    );
+
+                    const offset = (
+                        window.innerHeight / 2 -
+                        (rect.top + rect.height / 2)
+                    ) * 0.12;
+
+                    const maxOffset = rect.height * 0.15;
+
+                    const movement = Math.max(
+                        -maxOffset,
+                        Math.min(offset, maxOffset)
+                    );
+
+                    background.style.transform =
+                        `translate3d(0, ${movement}px, 0)`;
+                });
+            }
+
+            ticking = false;
+        }
+
+        function requestUpdate() {
+            if (!ticking) {
+                ticking = true;
+                requestAnimationFrame(updateParallax);
+            }
+        }
+
+        window.addEventListener('scroll', requestUpdate, {
+            passive: true
+        });
+
+        window.addEventListener('resize', requestUpdate);
+
+        requestUpdate();
+    })();
+</script>
 @endsection
